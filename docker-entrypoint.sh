@@ -9,4 +9,6 @@ if [ -f artisan ]; then
     php artisan migrate --force
 fi
 
+chown -R www-data:www-data storage bootstrap/cache
+
 exec "$@"
