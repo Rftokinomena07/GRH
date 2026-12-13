@@ -54,7 +54,7 @@ RUN curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local
 # ce qui faisait planter le hook post-autoload-dump -> "php artisan package:discover")
 COPY . .
 
-RUN composer install --no-dev --optimize-autoloader --no-interaction --prefer-dist
+RUN composer install --no-dev --optimize-autoloader --no-interaction --prefer-dist --no-scripts
 
 COPY --chown=www-data:www-data --from=node /app/public/build public/build
 
@@ -63,7 +63,7 @@ RUN mkdir -p storage/framework/cache/data storage/framework/views storage/logs d
 
 RUN if [ ! -f .env ]; then cp .env.example .env 2>/dev/null || echo "APP_KEY=base64:$(openssl rand -base64 32)" > .env; fi
 
-RUN if [ -f artisan ]; then php artisan key:generate --ansi --force; fi
+RUN if [ -f artisan ]; then php artisan key:generate --ansi --force || true; fi
 
 # Ajout de l'entrypoint : config:cache et migrate se font maintenant au démarrage du conteneur
 COPY docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
